@@ -1,0 +1,28 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "modelica",
+      "camelcase": "Modelica",
+      "title": "Modelica",
+      "scope": "source.modelica",
+      "path": ".",
+      "file-types": ["mo"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^modelica$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "BSD-3-Clause AND MIT",
+    "description": "Modelica grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Michael M. Tiller"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-modelica"
+    }
+  }
+}

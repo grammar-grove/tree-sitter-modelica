@@ -1,0 +1,312 @@
+================================================================================
+Model with components and an equation
+================================================================================
+
+model Ramp "A ramp"
+  parameter Real slope = 2 "Slope";
+  Real y(start = 0, fixed = true);
+equation
+  der(y) = slope;
+end Ramp;
+
+--------------------------------------------------------------------------------
+
+(stored_definition
+  (class_definition
+    (model)
+    (class_specifier
+      (IDENT)
+      (description_string
+        (STRING))
+      (component_clause
+        (parameter)
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT)
+            (modification
+              (primary_expression
+                (UNSIGNED_NUMBER))))
+          (description_string
+            (STRING))))
+      (component_clause
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT)
+            (modification
+              (class_modification
+                (argument
+                  (element_modification
+                    (name
+                      (IDENT))
+                    (modification
+                      (primary_expression
+                        (UNSIGNED_NUMBER)))))
+                (argument
+                  (element_modification
+                    (name
+                      (IDENT))
+                    (modification
+                      (primary_expression
+                        (true))))))))))
+      (equation_section
+        (equality_equation
+          (primary_expression
+            (function_call
+              (der)
+              (function_call_args
+                (primary_expression
+                  (component_reference
+                    (IDENT))))))
+          (primary_expression
+            (component_reference
+              (IDENT)))))
+      (IDENT))))
+
+================================================================================
+Short classes and enumerations
+================================================================================
+
+type Voltage = Real(unit = "V");
+type Colour = enumeration(red, green "go", blue);
+function slope = der(f, x);
+
+--------------------------------------------------------------------------------
+
+(stored_definition
+  (class_definition
+    (type)
+    (class_specifier
+      (IDENT)
+      (name
+        (IDENT))
+      (class_modification
+        (argument
+          (element_modification
+            (name
+              (IDENT))
+            (modification
+              (primary_expression
+                (STRING))))))))
+  (class_definition
+    (type)
+    (class_specifier
+      (IDENT)
+      (enumeration)
+      (enumeration_literal
+        (IDENT))
+      (enumeration_literal
+        (IDENT)
+        (description_string
+          (STRING)))
+      (enumeration_literal
+        (IDENT))))
+  (class_definition
+    (function)
+    (class_specifier
+      (IDENT)
+      (der)
+      (name
+        (IDENT))
+      (IDENT))))
+
+================================================================================
+Package with imports and extends
+================================================================================
+
+within Demo;
+package Lib
+  import SI = Modelica.Units.SI;
+  import Demo.Parts.*;
+  extends Base(gain = 2, redeclare replaceable model Part = Demo.Part);
+  constant Real half = 0.5;
+end Lib;
+
+--------------------------------------------------------------------------------
+
+(stored_definition
+  (within_clause
+    (name
+      (IDENT)))
+  (class_definition
+    (package)
+    (class_specifier
+      (IDENT)
+      (import_clause
+        (import)
+        (IDENT)
+        (name
+          (IDENT)
+          (IDENT)
+          (IDENT)))
+      (import_clause
+        (import)
+        (name
+          (IDENT)
+          (IDENT)))
+      (extends_clause
+        (extends)
+        (name
+          (IDENT))
+        (class_modification
+          (argument
+            (element_modification
+              (name
+                (IDENT))
+              (modification
+                (primary_expression
+                  (UNSIGNED_NUMBER)))))
+          (argument
+            (element_redeclaration
+              (redeclare)
+              (element_replaceable
+                (replaceable)
+                (short_class_definition
+                  (model)
+                  (IDENT)
+                  (name
+                    (IDENT)
+                    (IDENT))))))))
+      (component_clause
+        (constant)
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT)
+            (modification
+              (primary_expression
+                (UNSIGNED_NUMBER))))))
+      (IDENT))))
+
+================================================================================
+Function with an algorithm and an external call
+================================================================================
+
+function total
+  input Real x[:];
+  output Real y;
+algorithm
+  y := 0;
+  for i in 1:size(x, 1) loop
+    y := y + x[i];
+  end for;
+end total;
+
+function native
+  input Real a;
+  output Real b;
+  external "C" b = native_call(a) annotation(Include = "#include <n.h>");
+end native;
+
+--------------------------------------------------------------------------------
+
+(stored_definition
+  (class_definition
+    (function)
+    (class_specifier
+      (IDENT)
+      (component_clause
+        (input)
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT)
+            (array_subscripts
+              (subscript)))))
+      (component_clause
+        (output)
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT))))
+      (algorithm_section
+        (statement
+          (component_reference
+            (IDENT))
+          (primary_expression
+            (UNSIGNED_NUMBER)))
+        (statement
+          (for_statement
+            (for_indices
+              (for_index
+                (IDENT)
+                (range_expression
+                  (primary_expression
+                    (UNSIGNED_NUMBER))
+                  (primary_expression
+                    (function_call
+                      (component_reference
+                        (IDENT))
+                      (function_call_args
+                        (primary_expression
+                          (component_reference
+                            (IDENT)))
+                        (primary_expression
+                          (UNSIGNED_NUMBER))))))))
+            (statement
+              (component_reference
+                (IDENT))
+              (binary_expression
+                (primary_expression
+                  (component_reference
+                    (IDENT)))
+                (primary_expression
+                  (component_reference
+                    (IDENT)
+                    (array_subscripts
+                      (subscript
+                        (primary_expression
+                          (component_reference
+                            (IDENT))))))))))))
+      (IDENT)))
+  (class_definition
+    (function)
+    (class_specifier
+      (IDENT)
+      (component_clause
+        (input)
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT))))
+      (component_clause
+        (output)
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT))))
+      (external)
+      (language_specification
+        (STRING))
+      (external_function_call
+        (component_reference
+          (IDENT))
+        (IDENT)
+        (primary_expression
+          (component_reference
+            (IDENT))))
+      (annotation
+        (class_modification
+          (argument
+            (element_modification
+              (name
+                (IDENT))
+              (modification
+                (primary_expression
+                  (STRING)))))))
+      (IDENT))))

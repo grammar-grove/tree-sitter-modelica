@@ -1,0 +1,213 @@
+================================================================================
+If, for, when and connect
+================================================================================
+
+model Circuit
+  Pin p, n;
+equation
+  connect(p, n);
+  for i in 1:3 loop
+    v[i] = i ^ 2;
+  end for;
+  if on then
+    i = 1;
+  else
+    i = 0;
+  end if;
+  when sample(0, 1) then
+    reinit(x, 0);
+  end when;
+end Circuit;
+
+--------------------------------------------------------------------------------
+
+(stored_definition
+  (class_definition
+    (model)
+    (class_specifier
+      (IDENT)
+      (component_clause
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT))))
+      (equation_section
+        (connect_clause
+          (connect)
+          (component_reference
+            (IDENT))
+          (component_reference
+            (IDENT)))
+        (for_equation
+          (for_indices
+            (for_index
+              (IDENT)
+              (range_expression
+                (primary_expression
+                  (UNSIGNED_NUMBER))
+                (primary_expression
+                  (UNSIGNED_NUMBER)))))
+          (equality_equation
+            (primary_expression
+              (component_reference
+                (IDENT)
+                (array_subscripts
+                  (subscript
+                    (primary_expression
+                      (component_reference
+                        (IDENT)))))))
+            (binary_expression
+              (primary_expression
+                (component_reference
+                  (IDENT)))
+              (primary_expression
+                (UNSIGNED_NUMBER)))))
+        (if_equation
+          (primary_expression
+            (component_reference
+              (IDENT)))
+          (equality_equation
+            (primary_expression
+              (component_reference
+                (IDENT)))
+            (primary_expression
+              (UNSIGNED_NUMBER)))
+          (equality_equation
+            (primary_expression
+              (component_reference
+                (IDENT)))
+            (primary_expression
+              (UNSIGNED_NUMBER))))
+        (when_equation
+          (when)
+          (primary_expression
+            (function_call
+              (component_reference
+                (IDENT))
+              (function_call_args
+                (primary_expression
+                  (UNSIGNED_NUMBER))
+                (primary_expression
+                  (UNSIGNED_NUMBER)))))
+          (then)
+          (standalone_function_call
+            (component_reference
+              (IDENT))
+            (function_call_args
+              (primary_expression
+                (component_reference
+                  (IDENT)))
+              (primary_expression
+                (UNSIGNED_NUMBER))))
+          (when)))
+      (IDENT))))
+
+================================================================================
+Expressions and comments
+================================================================================
+
+model E
+  // line
+  /* block */
+  Real a[3] = {i * 2.5e-3 for i in 1:3};
+  Boolean b = not c and d or e <> f;
+  Real z = if b then -a[end] elseif c then 1 else .5 .* g;
+end E;
+
+--------------------------------------------------------------------------------
+
+(stored_definition
+  (class_definition
+    (model)
+    (class_specifier
+      (IDENT)
+      (comment)
+      (comment)
+      (component_clause
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT)
+            (array_subscripts
+              (subscript
+                (primary_expression
+                  (UNSIGNED_NUMBER))))
+            (modification
+              (primary_expression
+                (matrix_constructor
+                  (binary_expression
+                    (primary_expression
+                      (component_reference
+                        (IDENT)))
+                    (primary_expression
+                      (UNSIGNED_NUMBER)))
+                  (for_indices
+                    (for_index
+                      (IDENT)
+                      (range_expression
+                        (primary_expression
+                          (UNSIGNED_NUMBER))
+                        (primary_expression
+                          (UNSIGNED_NUMBER)))))))))))
+      (component_clause
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT)
+            (modification
+              (unary_expression
+                (binary_expression
+                  (binary_expression
+                    (primary_expression
+                      (component_reference
+                        (IDENT)))
+                    (primary_expression
+                      (component_reference
+                        (IDENT))))
+                  (binary_expression
+                    (primary_expression
+                      (component_reference
+                        (IDENT)))
+                    (primary_expression
+                      (component_reference
+                        (IDENT))))))))))
+      (component_clause
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT)
+            (modification
+              (if_expression
+                (primary_expression
+                  (component_reference
+                    (IDENT)))
+                (unary_expression
+                  (primary_expression
+                    (component_reference
+                      (IDENT)
+                      (array_subscripts
+                        (subscript
+                          (primary_expression))))))
+                (primary_expression
+                  (component_reference
+                    (IDENT)))
+                (primary_expression
+                  (UNSIGNED_NUMBER))
+                (binary_expression
+                  (primary_expression
+                    (UNSIGNED_NUMBER))
+                  (primary_expression
+                    (component_reference
+                      (IDENT)))))))))
+      (IDENT))))
