@@ -12,8 +12,8 @@ const UNSIGNED_REAL1 = `${UNSIGNED_INTEGER}(\\.${UNSIGNED_INTEGER})?`;
 const UNSIGNED_REAL2 = `${UNSIGNED_INTEGER}(\\.(${UNSIGNED_INTEGER})?)?([eE][\+\-]?${UNSIGNED_INTEGER})?`;
 const UNSIGNED_REAL3 = `\\.${UNSIGNED_INTEGER}([eE][\+\-]?${UNSIGNED_INTEGER})?`;
 const UNSIGNED_NUMBER = `(${UNSIGNED_REAL2})|(${UNSIGNED_REAL3})`;
-// TODO: Still not sure this is 100% correct (especially the escaped character list)
-const Q_IDENT = `'([a-zA-Z_0-9!#\\$%&\\(\\)\\*\\+,\\-\\.\\/:;<>=\\?@\\[\\]\\^\\{\\}\\|\\~]|\s|\\"|\\\\[\\'\\"\\?\\\\abnfrtv])+'`;
+// A quoted identifier holds any character but a bare quote or backslash, spaces included. ~keep
+const Q_IDENT = `'([^'\\\\\\n\\r]|\\\\.)+'`;
 
 //const Q_IDENT = `’(${Q_CHAR})+'`;
 //const S_CHAR = `~[\\"]`;
@@ -364,7 +364,7 @@ module.exports = grammar({
         $._expression,
         $.then,
         repeat(seq($._equation, ";")),
-        optional(seq($.elsewhen, $._expression, "then", repeat(seq($._equation, ";")))),
+        repeat(seq($.elsewhen, $._expression, "then", prec.left(repeat(seq($._equation, ";"))))),
         "end",
         $.when,
       ),

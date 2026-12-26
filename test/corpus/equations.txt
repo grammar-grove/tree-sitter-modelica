@@ -211,3 +211,99 @@ end E;
                     (component_reference
                       (IDENT)))))))))
       (IDENT))))
+
+================================================================================
+Quoted identifiers with spaces
+================================================================================
+
+type Logic = enumeration('U', '0', ' a b' "spaced");
+model 'my model'
+  Real 'x y';
+end 'my model';
+
+--------------------------------------------------------------------------------
+
+(stored_definition
+  (class_definition
+    (type)
+    (class_specifier
+      (IDENT)
+      (enumeration)
+      (enumeration_literal
+        (IDENT))
+      (enumeration_literal
+        (IDENT))
+      (enumeration_literal
+        (IDENT)
+        (description_string
+          (STRING)))))
+  (class_definition
+    (model)
+    (class_specifier
+      (IDENT)
+      (component_clause
+        (type_specifier
+          (name
+            (IDENT)))
+        (component_declaration
+          (declaration
+            (IDENT))))
+      (IDENT))))
+
+================================================================================
+Several elsewhen branches in an equation
+================================================================================
+
+model Start
+equation
+  when a then
+    x = 1;
+  elsewhen b then
+    x = 2;
+  elsewhen c then
+    x = 3;
+  end when;
+end Start;
+
+--------------------------------------------------------------------------------
+
+(stored_definition
+  (class_definition
+    (model)
+    (class_specifier
+      (IDENT)
+      (equation_section
+        (when_equation
+          (when)
+          (primary_expression
+            (component_reference
+              (IDENT)))
+          (then)
+          (equality_equation
+            (primary_expression
+              (component_reference
+                (IDENT)))
+            (primary_expression
+              (UNSIGNED_NUMBER)))
+          (elsewhen)
+          (primary_expression
+            (component_reference
+              (IDENT)))
+          (equality_equation
+            (primary_expression
+              (component_reference
+                (IDENT)))
+            (primary_expression
+              (UNSIGNED_NUMBER)))
+          (elsewhen)
+          (primary_expression
+            (component_reference
+              (IDENT)))
+          (equality_equation
+            (primary_expression
+              (component_reference
+                (IDENT)))
+            (primary_expression
+              (UNSIGNED_NUMBER)))
+          (when)))
+      (IDENT))))
